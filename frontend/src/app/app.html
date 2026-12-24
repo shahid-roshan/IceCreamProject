@@ -1,0 +1,127 @@
+
+<div class="dashboard">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🍦</div>
+      <div>
+        <h2>IceCream AI</h2>
+        <span>Revenue Prediction System</span>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      Prediction Dashboard
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="welcome">
+      <span class="eyebrow">MACHINE LEARNING PROJECT</span>
+      <h1>Ice Cream Revenue<br><span>Prediction</span></h1>
+      <p>
+        Predict your expected ice cream revenue using temperature
+        and our Linear Regression machine learning model.
+      </p>
+    </section>
+
+    <section class="dashboard-grid">
+
+      <div class="prediction-card">
+        <div class="card-heading">
+          <div>
+            <span class="card-label">PREDICTION TOOL</span>
+            <h2>Enter Temperature</h2>
+          </div>
+          <div class="temperature-icon">🌡️</div>
+        </div>
+
+        <label for="temperature">Temperature (°C)</label>
+
+        <div class="input-wrapper">
+          <input
+            id="temperature"
+            type="number"
+            [(ngModel)]="temperature"
+            min="0"
+            max="50"
+            placeholder="Enter temperature"
+          />
+          <span>°C</span>
+        </div>
+
+        <p class="helper-text">
+          Enter a temperature between 0°C and 50°C.
+        </p>
+
+        <button
+          class="predict-button"
+          (click)="predictRevenue()"
+          [disabled]="loading">
+          <span *ngIf="!loading">Predict Revenue →</span>
+          <span *ngIf="loading">Predicting...</span>
+        </button>
+
+        <button class="reset-button" (click)="reset()">
+          Reset Prediction
+        </button>
+
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="card-label">PREDICTION RESULT</span>
+          <span class="result-icon">📈</span>
+        </div>
+
+        <div *ngIf="prediction === null" class="empty-result">
+          <div class="empty-icon">🍨</div>
+          <h3>Ready to Predict</h3>
+          <p>Your predicted revenue will appear here.</p>
+        </div>
+
+        <div *ngIf="prediction !== null" class="prediction-result">
+          <p>Estimated Revenue</p>
+          <h2>{{ prediction | number:'1.2-2' }}</h2>
+          <span class="success-label">✓ Prediction Successful</span>
+          <div class="result-details">
+            <span>Input Temperature</span>
+            <strong>{{ temperature }}°C</strong>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <span class="info-icon">🤖</span>
+        <h3>Machine Learning</h3>
+        <p>Linear Regression Model</p>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">📊</span>
+        <h3>Dataset</h3>
+        <p>497 cleaned records</p>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">⚡</span>
+        <h3>Backend</h3>
+        <p>Python FastAPI</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    IceCream AI · Revenue Prediction System
+  </footer>
+
+</div>

@@ -1,0 +1,31 @@
+PROJECT: Ice Cream Sales Prediction
+
+1. Dataset Name:
+Ice Cream Sales Dataset
+
+2. Dataset Source:
+Kaggle
+
+3. Dataset Link:
+https://www.kaggle.com/datasets/sakshisatre/ice-cream-sales-dataset
+
+4. Total Rows:
+500
+
+5. Total Columns:
+2
+
+6. Input Feature (X):
+Temperature
+
+7. Target Variable (Y):
+Revenue
+
+8. Machine Learning Type:
+Supervised Learning
+
+9. Algorithm:
+Linear Regression
+
+10. Project Goal:
+To predict ice cream sales revenue based on temperature.

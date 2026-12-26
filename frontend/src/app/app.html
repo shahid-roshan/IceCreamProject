@@ -1,18 +1,22 @@
-
 <div class="dashboard">
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">🍦</div>
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f07855" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10l-5 11z"/><path d="M7 10a5 5 0 1 1 10 0"/></svg>
+      </div>
       <div>
         <h2>IceCream AI</h2>
         <span>Revenue Prediction System</span>
       </div>
     </div>
 
-    <div class="status">
-      <span class="status-dot"></span>
-      Prediction Dashboard
+    <div class="top-actions">
+      <div class="status">
+        <span class="status-dot"></span>
+        Prediction Dashboard
+      </div>
+      <a class="github-link" href="https://github.com/shahid-roshan/IceCreamProject" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
@@ -23,8 +27,16 @@
       <h1>Ice Cream Revenue<br><span>Prediction</span></h1>
       <p>
         Predict your expected ice cream revenue using temperature
-        and our Linear Regression machine learning model.
+        and our Linear Regression machine learning model, trained
+        on 497 days of real sales data.
       </p>
+    </section>
+
+    <section class="metrics-grid">
+      <div class="metric-card"><strong>0.980</strong><span>R² Score</span></div>
+      <div class="metric-card"><strong>19.56</strong><span>MAE</span></div>
+      <div class="metric-card"><strong>24.95</strong><span>RMSE</span></div>
+      <div class="metric-card"><strong>497</strong><span>Training Records</span></div>
     </section>
 
     <section class="dashboard-grid">
@@ -35,7 +47,9 @@
             <span class="card-label">PREDICTION TOOL</span>
             <h2>Enter Temperature</h2>
           </div>
-          <div class="temperature-icon">🌡️</div>
+          <div class="temperature-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f07855" stroke-width="1.8" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.6" fill="#f07855"/></svg>
+          </div>
         </div>
 
         <label for="temperature">Temperature (°C)</label>
@@ -52,8 +66,20 @@
           <span>°C</span>
         </div>
 
+        <input
+          class="temp-slider"
+          type="range"
+          min="0"
+          max="50"
+          step="0.5"
+          [(ngModel)]="temperature"
+          aria-label="Temperature slider"
+        />
+        <div class="slider-scale"><span>0°C</span><span>25°C</span><span>50°C</span></div>
+
         <p class="helper-text">
-          Enter a temperature between 0°C and 50°C.
+          Enter a temperature between 0°C and 50°C. Every extra degree
+          adds about 21.4 revenue units.
         </p>
 
         <button
@@ -76,11 +102,15 @@
       <div class="result-card">
         <div class="result-top">
           <span class="card-label">PREDICTION RESULT</span>
-          <span class="result-icon">📈</span>
+          <span class="result-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f07855" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 6-8"/></svg>
+          </span>
         </div>
 
         <div *ngIf="prediction === null" class="empty-result">
-          <div class="empty-icon">🍨</div>
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#f07855" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10l-5 11z"/><path d="M7 10a5 5 0 1 1 10 0"/></svg>
+          </div>
           <h3>Ready to Predict</h3>
           <p>Your predicted revenue will appear here.</p>
         </div>
@@ -88,40 +118,73 @@
         <div *ngIf="prediction !== null" class="prediction-result">
           <p>Estimated Revenue</p>
           <h2>{{ prediction | number:'1.2-2' }}</h2>
-          <span class="success-label">✓ Prediction Successful</span>
+          <span class="success-label">✓ Prediction Successful · {{ source }}</span>
           <div class="result-details">
             <span>Input Temperature</span>
-            <strong>{{ temperature }}°C</strong>
+            <strong>{{ predictedFor }}°C</strong>
+          </div>
+          <div class="result-details">
+            <span>Model Equation</span>
+            <strong>21.44 × T + 44.27</strong>
           </div>
         </div>
       </div>
 
     </section>
 
+    <section class="chart-card">
+      <span class="card-label">TRAINING DATA</span>
+      <h2>Sales Data &amp; Regression Line</h2>
+      <p>Each dot is one day from the dataset. The dark line is what the model learned; your prediction is marked in orange.</p>
+      <canvas #chart width="980" height="460"></canvas>
+      <div class="chart-legend">
+        <span><i class="legend-dot"></i>Actual sales (497 days)</span>
+        <span><i class="legend-line"></i>Regression line</span>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>From Raw Data to Prediction</h2>
+    </section>
+
+    <section class="steps-grid">
+      <div class="step-card"><i>1</i><h3>Data Cleaning</h3><p>500 raw records checked, 3 duplicates removed — 497 clean rows of temperature and revenue.</p></div>
+      <div class="step-card"><i>2</i><h3>Train / Test Split</h3><p>Data split 80/20 with a fixed random seed, so the model is judged on days it never saw.</p></div>
+      <div class="step-card"><i>3</i><h3>Linear Regression</h3><p>scikit-learn fits the best straight line through the data: slope 21.44, intercept 44.27.</p></div>
+      <div class="step-card"><i>4</i><h3>Evaluation</h3><p>R² 0.980 — temperature explains 98% of revenue change, with an average error of only 19.56.</p></div>
+    </section>
+
     <section class="info-grid">
       <div class="info-card">
-        <span class="info-icon">🤖</span>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f07855" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M8 13h.01M16 13h.01"/></svg>
+        </span>
         <h3>Machine Learning</h3>
-        <p>Linear Regression Model</p>
+        <p>Linear Regression · scikit-learn</p>
       </div>
 
       <div class="info-card">
-        <span class="info-icon">📊</span>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f07855" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>
+        </span>
         <h3>Dataset</h3>
-        <p>497 cleaned records</p>
+        <p>497 cleaned records · 0–45°C</p>
       </div>
 
       <div class="info-card">
-        <span class="info-icon">⚡</span>
-        <h3>Backend</h3>
-        <p>Python FastAPI</p>
+        <span class="info-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f07855" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+        </span>
+        <h3>Full Stack</h3>
+        <p>Angular frontend · Python FastAPI</p>
       </div>
     </section>
 
   </main>
 
   <footer>
-    IceCream AI · Revenue Prediction System
+    IceCream AI · Revenue Prediction System · Built by <strong>Shahid Roshan</strong>
   </footer>
 
 </div>

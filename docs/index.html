@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ice Cream Revenue Prediction — Linear Regression</title>
-<style>body{font-family:system-ui,sans-serif;background:#0f2a3d;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}.card{background:#fff;color:#123;max-width:480px;width:92%;border-radius:16px;padding:28px}h1{font-size:22px;margin:0 0 8px}p{color:#456}input{width:100%;padding:12px;font-size:18px;border:1px solid #ccd;border-radius:10px;box-sizing:border-box}button{width:100%;padding:13px;margin-top:12px;background:#0e7c86;color:#fff;border:0;border-radius:10px;font-size:17px;cursor:pointer}.out{font-size:26px;font-weight:700;margin-top:18px;color:#0e7c86}.meta{font-size:13px;color:#678;margin-top:14px;line-height:1.6}</style></head>
-<body><div class="card"><h1>Ice Cream Revenue Prediction</h1>
-<p>Linear Regression model trained on 497 cleaned records. Enter temperature (°C) to predict revenue.</p>
-<input id="t" type="number" min="0" max="50" step="0.1" placeholder="Temperature, e.g. 30">
-<button onclick="p()">Predict Revenue</button><div class="out" id="o"></div>
-<div class="meta">Model: Revenue = 21.44 × Temperature + 44.27<br>R² = 0.980 · MAE = 19.56 · RMSE = 24.95<br>Built by Shahid Roshan · FastAPI + Angular + scikit-learn</div></div>
-<script>function p(){var t=parseFloat(document.getElementById('t').value);if(isNaN(t)||t<0||t>50){document.getElementById('o').textContent='Enter 0–50 °C';return;}document.getElementById('o').textContent='Predicted Revenue: '+(21.4416*t+44.2733).toFixed(2);}</script>
-</body></html>
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>IceCream AI — Revenue Prediction | Shahid Roshan</title>
+  <base href="/IceCreamProject/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="styles-5INURTSO.css"></head>
+<body>
+  <app-root></app-root>
+<script src="main-7ZMZGEMB.js" type="module"></script></body>
+</html>
